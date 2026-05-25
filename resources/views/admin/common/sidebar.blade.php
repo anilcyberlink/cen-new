@@ -8,9 +8,9 @@
             <!-- Sidebar Widget - Search (hidden) -->
             <div class="sidebar-widget search-widget hidden">
                 <div class="input-group">
-              <span class="input-group-addon">
-                <i class="fa fa-search"></i>
-              </span>
+                    <span class="input-group-addon">
+                        <i class="fa fa-search"></i>
+                    </span>
                     <input type="text" id="sidebar-search" class="form-control" placeholder="Search...">
                 </div>
             </div>
@@ -29,7 +29,7 @@
                 <li>
                     <a href="{{ url('type/posttype')}}">
                         <span class="fa fa-file-image-o text-info" aria-hidden="true"></span>
-                          <span class="sidebar-title"> Post Types</span>
+                        <span class="sidebar-title"> Post Types</span>
                     </a>
                 </li>
             @endif
@@ -60,7 +60,19 @@
             @endif
             @if(checkAuth(2))
                 <li>
-                    <a class="accordion-toggle" href="avoid:javascript;">
+                    @if (
+                        Request::segment(2) == 'posttype' ||
+                        Request::segment(2) == 'postcategory' ||
+                        Request::segment(2) == 'about' ||
+                        Request::segment(2) == 'resources' ||
+                        Request::segment(2) == 'get-involved' ||
+                        Request::segment(2) == 'media-information' ||
+                        Request::segment(2) == 'programs'
+                    )
+                        <a class="accordion-toggle menu-open" href="avoid:javascript;">
+                    @else
+                        <a class="accordion-toggle" href="avoid:javascript;">
+                        @endif
                         <span class="fa fa-files-o text-info"></span>
                         <span class="sidebar-title"> Manage Posts </span>
                         <span class="caret"></span>
@@ -79,22 +91,21 @@
                                     Post Categories
                                 </a>
                             </li>
+                        <!-- Post Type List -->
+                        @if($posttype)
+                            @foreach($posttype as $row)
+                                <li class="{{ Request::segment(2) == $row->uri ? 'active' : ''}}">
+                                    @if(has_posts($row->id))
+                                        <a href="{{ url('admin/' . $row->uri)}}">
+                                    @else
+                                            <a href="{{ url('type/posttype/' . $row->id . '/edit') }}">
+                                        @endif
+                                            <span class="fa fa fa-arrows-h"></span>
+                                            {{$row->post_type}}
+                                        </a>
+                                </li>
+                            @endforeach
                         @endif
-                    <!-- Post Type List -->
-                      @if($posttype)
-             @foreach($posttype as $row)
-              <li>
-             @if(has_posts($row->id))                
-              <a href="{{ url('admin/'.$row->uri)}}">
-                @else
-                <a href="{{ url('type/posttype/'.$row->id.'/edit') }}">
-                  @endif
-                <span class="fa fa fa-arrows-h"></span>
-                  {{$row->post_type}}                 
-                </a>                
-              </li>
-              @endforeach 
-              @endif  
                     </ul>
                 </li>
             @endif
@@ -106,14 +117,14 @@
                         <span class="caret"></span>
                     </a>
                     <ul class="nav sub-nav">
-                        <?php /*?>
-              <li>
-                <a href="{{ url('admin/portfoliocategory') }}">
-                  <span class="fa fa fa-arrows-h"></span>
-                  Portfolio Category
-                </a>
-              </li>
-              <?php */?>
+                        <?php    /*?>
+                        <li>
+                            <a href="{{ url('admin/portfoliocategory') }}">
+                                <span class="fa fa fa-arrows-h"></span>
+                                Portfolio Category
+                            </a>
+                        </li>
+                        <?php    */?>
                         <li>
                             <a href="{{ url('admin/our-trades') }}">
                                 <span class="fa fa fa-arrows-h"></span>
@@ -127,7 +138,7 @@
                 <li class="">
                     <a href="avoid:javascript;" class="accordion-toggle">
                         <span class="fa fa-file-image-o text-info"></span>
-                        <span class="sidebar-title">  Manage Photo Gallery </span>
+                        <span class="sidebar-title"> Manage Photo Gallery </span>
                         <span class="caret"></span>
                     </a>
                     <ul class="nav sub-nav">
@@ -150,18 +161,18 @@
                 <li class="">
                     <a href="avoid:javascript;" class="accordion-toggle">
                         <span class="fa fa-file-video-o text-info"></span>
-                        <span class="sidebar-title">  Manage Podcast </span>
+                        <span class="sidebar-title"> Manage Podcast </span>
                         <span class="caret"></span>
                     </a>
                     <ul class="nav sub-nav">
-                        <?php /*?>
+                        <?php    /*?>
                         <li>
                             <a href="{{ url('admin/videocategory') }}">
                                 <span class="fa fa fa-arrows-h"></span>
-                                 Category
+                                Category
                             </a>
                         </li>
-                        <?php */?>
+                        <?php    */?>
                         <li>
                             <a href="{{ url('admin/videogallery') }}">
                                 <span class="fa fa fa-arrows-h"></span>
@@ -188,7 +199,7 @@
                         @if($circulartype)
                             @foreach($circulartype as $circular)
                                 <li>
-                                    <a href="{{ route('admin.circular.index',$circular->id) }}">
+                                    <a href="{{ route('admin.circular.index', $circular->id) }}">
                                         <span class="fa fa fa-arrows-h"></span>
                                         {{ ucfirst($circular->circular_type) }}
                                     </a>
@@ -202,7 +213,7 @@
                 <li class="">
                     <a href="#" class="accordion-toggle">
                         <span class="fa fa-files-o text-info"></span>
-                        <span class="sidebar-title">  Manage Tender </span>
+                        <span class="sidebar-title"> Manage Tender </span>
                         <span class="caret"></span>
                     </a>
                     <ul class="nav sub-nav">
@@ -289,7 +300,7 @@
                 <li>
                     <a href="{{ url('newsletter/subcribers') }}">
                         <span class="fa fa-users text-info" aria-hidden="true"></span>
-                        <span class="sidebar-title"> Newsletter Subcribers  </span>
+                        <span class="sidebar-title"> Newsletter Subcribers </span>
                     </a>
                 </li>
             @endif
@@ -301,7 +312,7 @@
                     </a>
                 </li>
             @endif
-           
+
             @if(checkAuth(12))
                 <li>
                     <a href="{{ route('settings.index') }}">
